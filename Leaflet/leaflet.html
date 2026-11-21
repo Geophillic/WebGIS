@@ -14,6 +14,8 @@
     <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
 
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js">
+    </script>
 
 </head>
 
@@ -48,10 +50,31 @@
             { color: 'green', weight: 4 }).addTo(map);
         // Bind popup to Data Point object 
         myDataPoint.bindPopup("<h3>Casa da Música.</h3><p>Porto, Portugal</p>");
-         // Bind popup to Data line object 
-        myDataline.bindPopup("Ponte da Arrabida");
+        // Bind popup to Data line object 
+        myDataline.bindPopup("<h3>Ponte da Arrabida</h3>");
         // Bind popup to Area object
-        myArea.bindPopup("<strong>Campus FLUP</strong>");
+        myArea.bindPopup("<h3><strong>Campus FLUP</strong></h3>");
+
+        // Create an Empty Popup
+        var popup = L.popup();
+
+        // Write function to set Properties of the Popup
+        function onMapClick(e) {
+            popup
+                .setLatLng(e.latlng)
+                .setContent("You clicked the map at " + e.latlng.toString())
+                .openOn(map);
+        }
+        // Listen for a click event on the Map element
+        map.on('click', onMapClick);
+
+
+        // load GeoJSON from an external file
+        $.getJSON("trailways.geojson", function (trail) {
+            // add GeoJSON layer to the map once the file is loaded
+            L.geoJson(trail).addTo(map);
+        });
+
     </script>
 
 </body>
